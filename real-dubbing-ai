@@ -1,0 +1,15 @@
+// AI Dubbing Website - Full React Code // Uses Tailwind + shadcn UI components
+
+import React, { useState } from "react"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input"; import { Textarea } from "@/components/ui/textarea"; import { Select, SelectTrigger, SelectContent, SelectItem } from "@/components/ui/select";
+
+export default function AIDubbingWebsite() { const [script, setScript] = useState(""); const [voice, setVoice] = useState(""); const [language, setLanguage] = useState("Hindi"); const [videoFile, setVideoFile] = useState(null); const [outputAudio, setOutputAudio] = useState(null);
+
+const generateVoice = () => { setOutputAudio("/generated-voice-demo.mp3"); };
+
+return ( 
+
+AI Multiverse Dubbing Studio {/* Upload Video Section */} <Card className="max-w-3xl mx-auto mb-10 shadow-xl"> <CardContent className="p-6"> <h2 className="text-2xl font-semibold mb-4">Upload Video for Auto-Dubbing</h2> <Input type="file" accept="video/*" onChange={(e) => setVideoFile(e.target.files[0])} /> <Button className="mt-4 w-full">Process & Auto Dub</Button> </CardContent> </Card> {/* Script To Voice Generator */} <Card className="max-w-3xl mx-auto shadow-xl"> <CardContent className="p-6"> <h2 className="text-2xl font-semibold mb-4">Text to Real Human Voice</h2> <Textarea placeholder="अपनी स्क्रिप्ट यहाँ डालें..." className="mb-4" value={script} onChange={(e) => setScript(e.target.value)} /> <div className="grid grid-cols-1 md:grid-cols-2 gap-4"> <div> <label className="font-medium">Voice Style</label> <Select onValueChange={setVoice}> <SelectTrigger className="w-full mt-1" /> <SelectContent> <SelectItem value="HeroMale">Bollywood Hero Male</SelectItem> <SelectItem value="SoftFemale">Soft Emotional Female</SelectItem> <SelectItem value="EnergeticYT">Energetic YouTuber Style</SelectItem> <SelectItem value="OldMan">Old Man Voice</SelectItem> <SelectItem value="Kid">Kid Voice</SelectItem> </SelectContent> </Select> </div> <div> <label className="font-medium">Language</label> <Select onValueChange={setLanguage}> <SelectTrigger className="w-full mt-1" /> <SelectContent> <SelectItem value="Hindi">Hindi</SelectItem> <SelectItem value="English">English</SelectItem> <SelectItem value="Chinese">Chinese</SelectItem> <SelectItem value="Japanese">Japanese</SelectItem> <SelectItem value="Korean">Korean</SelectItem> </SelectContent> </Select> </div> </div> <Button onClick={generateVoice} className="mt-6 w-full text-lg py-6">Generate Real Voice</Button> {outputAudio && ( <audio controls className="mt-6 w-full"> <source src={outputAudio} type="audio/mpeg" /> </audio> )} </CardContent> </Card> {/* Premium Section */} <Card className="max-w-3xl mx-auto mt-10 shadow-xl"> <CardContent className="p-6"> <h2 className="text-2xl font-semibold mb-4">Premium Plans</h2> <ul className="list-disc ml-5 text-lg"> <li>Unlimited Dubbing</li> <li>Faster Voice Processing</li> <li>HD Lip-Sync AI Engine</li> <li>Creator Style Voice Templates</li> </ul> <Button className="mt-4 w-full">Upgrade to Premium</Button> </CardContent> </Card> </div> 
+
+); }
+
+
